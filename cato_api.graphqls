@@ -3146,6 +3146,8 @@ input AddIpsecIkeV2SiteInput {
   siteType: SiteType! = BRANCH
   """VLAN ID for native range"""
   vlan: Vlan
+  """DNS server IP addresses for the site (e.g., ['10.10.10.10', '8.8.8.8'])"""
+  dnsServers: [String!]
 }
 
 input UpdateIpsecIkeV2SiteGeneralDetailsInput {
@@ -10014,6 +10016,8 @@ type SiteGeneralDetailsPayload {
   site: SiteRef!
   siteLocation: SiteLocation!
   siteType: SiteType!
+  """DNS server IP addresses for the site"""
+  dnsServers: [String!]
 }
 
 type SiteLocation {
@@ -10040,6 +10044,8 @@ input UpdateSiteGeneralDetailsInput {
   preferredPopLocation: UpdateSitePreferredPopLocationInput
   siteLocation: UpdateSiteLocationInput
   siteType: SiteType
+  """DNS server IP addresses for the site (e.g., ['10.10.10.10', '8.8.8.8'])"""
+  dnsServers: [String!]
 }
 
 input UpdateSiteLocationInput {

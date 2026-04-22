@@ -740,6 +740,8 @@ type AddIpsecIkeV2SiteInput struct {
 	SiteType SiteType `json:"siteType"`
 	// VLAN ID for native range
 	Vlan *scalars.Vlan `json:"vlan,omitempty"`
+	// DNS server IP addresses for the site (e.g., ['10.10.10.10', '8.8.8.8'])
+	DNSServers []string `json:"dnsServers,omitempty"`
 }
 
 type AddIpsecIkeV2SiteMultiTunnelPayload struct {
@@ -11558,6 +11560,8 @@ type SiteGeneralDetailsPayload struct {
 	Site                 *SiteRef                  `json:"site"`
 	SiteLocation         *SiteLocation             `json:"siteLocation"`
 	SiteType             SiteType                  `json:"siteType"`
+	// DNS server IP addresses for the site
+	DNSServers []string `json:"dnsServers,omitempty"`
 }
 
 // Basic Site configuration information
@@ -15256,6 +15260,8 @@ type UpdateSiteGeneralDetailsInput struct {
 	PreferredPopLocation *UpdateSitePreferredPopLocationInput `json:"preferredPopLocation,omitempty"`
 	SiteLocation         *UpdateSiteLocationInput             `json:"siteLocation,omitempty"`
 	SiteType             *SiteType                            `json:"siteType,omitempty"`
+	// DNS server IP addresses for the site (e.g., ['10.10.10.10', '8.8.8.8'])
+	DNSServers []string `json:"dnsServers,omitempty"`
 }
 
 type UpdateSiteGeneralDetailsPayload struct {
